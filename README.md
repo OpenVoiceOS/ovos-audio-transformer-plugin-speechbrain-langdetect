@@ -39,7 +39,7 @@ Add the plugin to the `audio_transformers` section of `mycroft.conf`. Set `secon
 
 With a listener, the plugin needs `ovos-dinkum-listener` 0.11.4a1 or a later release, which loads it from the section above. Earlier releases, 0.5.0 included, give the plugin only one microphone chunk from after the command. The plugin then cannot detect the language of the command.
 
-**The plugin needs two or more languages.** With one configured language it gives the listener a wrong value, and the command is not transcribed ([issue #33](https://github.com/OpenVoiceOS/ovos-audio-transformer-plugin-speechbrain-langdetect/issues/33)). Add a second language to `secondary_langs`, or remove the plugin from your configuration.
+**The plugin needs two or more languages.** With one configured language it gives the listener a wrong value, and the listener service stops with an error at the first command ([issue #33](https://github.com/OpenVoiceOS/ovos-audio-transformer-plugin-speechbrain-langdetect/issues/33)). Add a second language to `secondary_langs`, or remove the plugin from your configuration.
 
 ## Example
 

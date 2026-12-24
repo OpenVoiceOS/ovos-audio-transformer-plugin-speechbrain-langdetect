@@ -51,7 +51,7 @@ The listener also writes the value that it uses to `stt_lang`.
 
 ## Limits
 
-- **One configured language.** The plugin gives the listener an audio object as `stt_lang`. The listener raises `AttributeError` before speech-to-text runs ([issue #33](https://github.com/OpenVoiceOS/ovos-audio-transformer-plugin-speechbrain-langdetect/issues/33)). Add a second language to `secondary_langs`, or remove the plugin.
+- **One configured language.** The plugin gives the listener an audio object as `stt_lang`. The listener raises `AttributeError` before speech-to-text runs, writes `voice_loop failed` to its log, and stops ([issue #33](https://github.com/OpenVoiceOS/ovos-audio-transformer-plugin-speechbrain-langdetect/issues/33)). Add a second language to `secondary_langs`, or remove the plugin.
 - **A configured language that the model does not have.** The result is never that language. For example, the default model has no Danish. With `da-DK` as `lang` and `en-US` in `secondary_langs`, speech-to-text gets Danish speech as `en-us`. Do not use the plugin with such a language.
 - **No configured language that the model has.** With two or more such languages, the plugin raises `ValueError`. The listener writes the error to its log, and sends the command to speech-to-text with no detected language.
 - **No minimum value.** The plugin always selects one of your languages, also for speech in a different language.
