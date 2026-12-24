@@ -62,7 +62,7 @@ The plugin is an audio transformer. Do not add it to the intent `pipeline` list.
 
 The plugin sets its priority to 10, and no configuration key changes it. In `ovos-dinkum-listener` 0.10.1a1 and later releases, a transformer with a lower number runs first. An `order` list in the `audio_transformers` section replaces the priorities. In `ovos-dinkum-listener` 0.5.0, a transformer with a higher number runs first.
 
-To keep the entry and not load the plugin, set `"active": false` in the entry.
+To keep the entry and not load the plugin, set `"active": false` in the entry. For `ovos-dinkum-listener` 0.5.0, set it in the `listener.audio_transformers` entry.
 
 ---
 [Home](index.md) · [Next →](languages.md)

@@ -34,7 +34,7 @@ Add the plugin to the `audio_transformers` section of `mycroft.conf`. Set `secon
 
 | Key | Default | Effect |
 | :--- | :--- | :--- |
-| `model` | `speechbrain/lang-id-commonlanguage_ecapa` | The SpeechBrain classifier to load. See [Languages and models](docs/languages.md). |
+| `model` | `speechbrain/lang-id-commonlanguage_ecapa` | The SpeechBrain classifier to load. Before you change it, read [Languages and models](docs/languages.md#models). |
 | `use_cuda` | `false` | `true` loads the classifier on a CUDA GPU. |
 
 `ovos-dinkum-listener` 0.10.1a1 and later releases load the plugin from the section above. `ovos-dinkum-listener` 0.5.0 loads it only from `listener.audio_transformers`. With 0.5.0, add the entry there also, and keep `model` and `use_cuda` in the top-level section:

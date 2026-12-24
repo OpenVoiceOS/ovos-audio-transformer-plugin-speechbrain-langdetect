@@ -31,7 +31,7 @@ python3 docs/check_examples.py           # docs against the source; no CI job ru
 - `license_check.yml`: licenses of the dependencies. The file lists the excluded packages.
 - `pip_audit.yml`: known vulnerabilities in the dependencies.
 - `repo-health.yml`: required files, and the `START_VERSION_BLOCK` and `END_VERSION_BLOCK` markers in `version.py`.
-- `release_workflow.yml`: a merged pull request into `dev` publishes an alpha release.
+- `release_workflow.yml`: a merged pull request into `dev` publishes an alpha release. A pull request that changes only documentation publishes none. `docs/check_examples.py` does not count as documentation.
 
 ## Rules for changes
 

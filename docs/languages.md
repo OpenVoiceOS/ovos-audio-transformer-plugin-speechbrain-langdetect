@@ -18,7 +18,7 @@ The plugin changes each label of the model to a language tag with a fixed table 
 - A VoxLingua107 model for 107 languages has more labels than the table, so it does not work.
 - A model with a Hindi label does not work, because the table has no Hindi.
 
-SpeechBrain gets the model from the source that `model` names. The save directory is `speechbrain` in `$XDG_DATA_HOME`, which is `~/.local/share/speechbrain` by default.
+SpeechBrain gets the model from the source that `model` names. It saves the model files, or links to them, in `speechbrain` in `$XDG_DATA_HOME`. By default, this is `~/.local/share/speechbrain`. All models use this directory. When it contains a model, SpeechBrain loads those files and ignores `model`. Before you change `model`, move or delete the directory.
 
 ## Languages
 
