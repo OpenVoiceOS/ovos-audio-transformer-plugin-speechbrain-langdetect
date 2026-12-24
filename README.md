@@ -12,12 +12,12 @@ This [OpenVoiceOS](https://github.com/OpenVoiceOS) audio transformer plugin dete
 ## Install
 
 ```bash
-uv pip install ovos-audio-transformer-plugin-speechbrain-langdetect
+uv pip install --prerelease=allow "ovos-dinkum-listener>=0.11.4a1" ovos-audio-transformer-plugin-speechbrain-langdetect
 ```
 
 Run this in the environment that runs the listener, then restart the listener. The install includes PyTorch, which SpeechBrain requires. The first start needs a network connection to get the model.
 
-The stable release of the plugin requires `ovos-plugin-manager` below 3.0.0. A prerelease of the plugin accepts `ovos-plugin-manager` 3. In an environment that has `ovos-plugin-manager` 3, add `--prerelease=allow` to the command.
+The command allows prereleases because only a prerelease of `ovos-dinkum-listener` gives the audio of the full command to the plugin.
 
 ## Configuration
 
@@ -37,17 +37,7 @@ Add the plugin to the `audio_transformers` section of `mycroft.conf`. Set `secon
 | `model` | `speechbrain/lang-id-commonlanguage_ecapa` | The SpeechBrain classifier to load. Before you change it, read [Languages and models](docs/languages.md#models). |
 | `use_cuda` | `false` | `true` loads the classifier on a CUDA GPU. |
 
-`ovos-dinkum-listener` 0.10.1a1 and later releases load the plugin from the section above. `ovos-dinkum-listener` 0.5.0 loads it only from `listener.audio_transformers`. With 0.5.0, add the entry there also, and keep `model` and `use_cuda` in the top-level section:
-
-```json
-{
-  "listener": {
-    "audio_transformers": {
-      "ovos-audio-transformer-plugin-speechbrain-langdetect": {}
-    }
-  }
-}
-```
+With a listener, the plugin needs `ovos-dinkum-listener` 0.11.4a1 or a later release, which loads it from the section above. Earlier releases, 0.5.0 included, give the plugin only one microphone chunk from after the command. The plugin then cannot detect the language of the command.
 
 **The plugin needs two or more languages.** With one configured language it gives the listener a wrong value, and the command is not transcribed ([issue #33](https://github.com/OpenVoiceOS/ovos-audio-transformer-plugin-speechbrain-langdetect/issues/33)). Add a second language to `secondary_langs`, or remove the plugin from your configuration.
 

@@ -109,7 +109,7 @@ def main():
         for lang, body in re.findall(r"^```(\w+)\n(.*?)^```", text, re.S | re.M):
             if lang == "json":
                 data = json.loads(body)
-                section = data.get("audio_transformers") or data["listener"]["audio_transformers"]
+                section = data["audio_transformers"]
                 check(list(section) == [plugin], f"{name}: json block names {plugin}")
                 check(all(set(v) <= set(facts["keys"]) | {"active"} for v in section.values()),
                       f"{name}: json block keys")

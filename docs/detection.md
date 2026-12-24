@@ -11,7 +11,7 @@ This page tells you how the plugin selects the language of a voice command. It a
 
 ## Steps
 
-The listener gives the plugin the audio of a command after the command ends, and before speech-to-text.
+`ovos-dinkum-listener` 0.11.4a1 and later releases give the plugin the audio of the full command after the command ends, and before speech-to-text. Earlier releases, 0.5.0 included, give it only one microphone chunk, which the listener reads after the command ends. The result then does not describe the command. Do not use the plugin with these releases.
 
 ```mermaid
 flowchart LR
@@ -60,9 +60,9 @@ The listener also writes the value that it uses to `stt_lang`.
 
 The plugin is an audio transformer. Do not add it to the intent `pipeline` list.
 
-The plugin sets its priority to 10, and no configuration key changes it. In `ovos-dinkum-listener` 0.10.1a1 and later releases, a transformer with a lower number runs first. An `order` list in the `audio_transformers` section replaces the priorities. In `ovos-dinkum-listener` 0.5.0, a transformer with a higher number runs first.
+The plugin sets its priority to 10, and no configuration key changes it. A transformer with a lower number runs first. An `order` list in the `audio_transformers` section replaces the priorities. A plugin that is not in the list does not run.
 
-To keep the entry and not load the plugin, set `"active": false` in the entry. For `ovos-dinkum-listener` 0.5.0, set it in the `listener.audio_transformers` entry.
+To keep the entry and not load the plugin, set `"active": false` in the entry.
 
 ---
 [Home](index.md) · [Next →](languages.md)
