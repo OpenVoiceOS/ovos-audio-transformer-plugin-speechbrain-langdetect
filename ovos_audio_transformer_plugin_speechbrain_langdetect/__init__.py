@@ -116,7 +116,7 @@ class SpeechBrainLangClassifier(AudioLanguageDetector):
             valid_langs (Iterable[str], optional): Iterable of allowed BCP-47-like language codes to consider (e.g., "en-US", "es-ES"); if omitted the global get_valid_languages() set is used.
         
         Returns:
-            tuple: If only one language is in `valid_langs`, returns (audio_data, {}) indicating no classification was performed. Otherwise returns `(lang_code, probability)` where `lang_code` is the selected language code (string) and `probability` is the normalized confidence as a float between 0 and 1.
+            tuple: `(lang_code, probability)`. If only one language is in `valid_langs`, returns it with the probability 1.0 and does not run the model. Otherwise where `lang_code` is the selected language code (string) and `probability` is the normalized confidence as a float between 0 and 1.
         """
         if not isinstance(audio_data, AudioData):
             audio_data = AudioData(audio_data, 16000, 2)
@@ -125,7 +125,7 @@ class SpeechBrainLangClassifier(AudioLanguageDetector):
         valid = valid_langs or get_valid_languages()
         if len(valid) == 1:
             # no classification needed
-            return audio_data, {}
+            return next(iter(valid)), 1.0
 
         probs = self.signal2probs(signal)
         valid2 = [l.split("-")[0] for l in valid]
